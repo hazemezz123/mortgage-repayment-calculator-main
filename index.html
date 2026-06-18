@@ -1,144 +1,202 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet">
-  <title>Frontend Mentor | Mortgage repayment calculator</title>
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/images/favicon-32x32.png"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>Frontend Mentor | Mortgage repayment calculator</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <main class="calculator">
+      <!-- Form Section -->
+      <div class="calculator__form-container">
+        <div class="calculator__form-header">
+          <h1 class="calculator__title">Mortgage Calculator</h1>
+          <button type="button" class="calculator__clear" id="clearAll">
+            Clear All
+          </button>
+        </div>
 
-  <main class="calculator">
-    <!-- Form Section -->
-    <div class="calculator__form-container">
-      <div class="calculator__form-header">
-        <h1 class="calculator__title">Mortgage Calculator</h1>
-        <button type="button" class="calculator__clear" id="clearAll">Clear All</button>
-      </div>
-
-      <form class="calculator__form" id="mortgageForm" novalidate>
-        <!-- Mortgage Amount -->
-        <div class="form-group">
-          <label class="form-group__label" for="mortgageAmount">Mortgage Amount</label>
-          <div class="form-group__input-wrapper form-group__input-wrapper--prefix">
-            <span class="form-group__addon">£</span>
-            <input
-              type="number"
-              id="mortgageAmount"
-              name="mortgageAmount"
-              class="form-group__input"
-              aria-describedby="mortgageAmountError"
+        <form class="calculator__form" id="mortgageForm" novalidate>
+          <!-- Mortgage Amount -->
+          <div class="form-group">
+            <label class="form-group__label" for="mortgageAmount"
+              >Mortgage Amount</label
             >
-          </div>
-          <span class="form-group__error" id="mortgageAmountError" role="alert"></span>
-        </div>
-
-        <!-- Mortgage Term and Interest Rate (side by side on desktop) -->
-        <div class="form-group__row">
-          <!-- Mortgage Term -->
-          <div class="form-group">
-            <label class="form-group__label" for="mortgageTerm">Mortgage Term</label>
-            <div class="form-group__input-wrapper form-group__input-wrapper--suffix">
+            <div
+              class="form-group__input-wrapper form-group__input-wrapper--prefix"
+            >
+              <span class="form-group__addon">£</span>
               <input
                 type="number"
-                id="mortgageTerm"
-                name="mortgageTerm"
+                id="mortgageAmount"
+                name="mortgageAmount"
                 class="form-group__input"
-                aria-describedby="mortgageTermError"
-              >
-              <span class="form-group__addon">years</span>
+                aria-describedby="mortgageAmountError"
+              />
             </div>
-            <span class="form-group__error" id="mortgageTermError" role="alert"></span>
+            <span
+              class="form-group__error"
+              id="mortgageAmountError"
+              role="alert"
+            ></span>
           </div>
 
-          <!-- Interest Rate -->
-          <div class="form-group">
-            <label class="form-group__label" for="interestRate">Interest Rate</label>
-            <div class="form-group__input-wrapper form-group__input-wrapper--suffix">
-              <input
-                type="number"
-                id="interestRate"
-                name="interestRate"
-                step="any"
-                class="form-group__input"
-                aria-describedby="interestRateError"
+          <!-- Mortgage Term and Interest Rate (side by side on desktop) -->
+          <div class="form-group__row">
+            <!-- Mortgage Term -->
+            <div class="form-group">
+              <label class="form-group__label" for="mortgageTerm"
+                >Mortgage Term</label
               >
-              <span class="form-group__addon">%</span>
+              <div
+                class="form-group__input-wrapper form-group__input-wrapper--suffix"
+              >
+                <input
+                  type="number"
+                  id="mortgageTerm"
+                  name="mortgageTerm"
+                  class="form-group__input"
+                  aria-describedby="mortgageTermError"
+                />
+                <span class="form-group__addon">years</span>
+              </div>
+              <span
+                class="form-group__error"
+                id="mortgageTermError"
+                role="alert"
+              ></span>
             </div>
-            <span class="form-group__error" id="interestRateError" role="alert"></span>
+
+            <!-- Interest Rate -->
+            <div class="form-group">
+              <label class="form-group__label" for="interestRate"
+                >Interest Rate</label
+              >
+              <div
+                class="form-group__input-wrapper form-group__input-wrapper--suffix"
+              >
+                <input
+                  type="number"
+                  id="interestRate"
+                  name="interestRate"
+                  step="any"
+                  class="form-group__input"
+                  aria-describedby="interestRateError"
+                />
+                <span class="form-group__addon">%</span>
+              </div>
+              <span
+                class="form-group__error"
+                id="interestRateError"
+                role="alert"
+              ></span>
+            </div>
           </div>
-        </div>
 
-        <!-- Mortgage Type -->
-        <fieldset class="form-group">
-          <legend class="form-group__label">Mortgage Type</legend>
-          <div class="radio-group">
-            <label class="radio-option">
-              <input type="radio" name="mortgageType" value="repayment" checked>
-              <span class="radio-option__custom"></span>
-              <span class="radio-option__label">Repayment</span>
-            </label>
-            <label class="radio-option">
-              <input type="radio" name="mortgageType" value="interestOnly">
-              <span class="radio-option__custom"></span>
-              <span class="radio-option__label">Interest Only</span>
-            </label>
-          </div>
-          <span class="form-group__error" id="mortgageTypeError" role="alert"></span>
-        </fieldset>
+          <!-- Mortgage Type -->
+          <fieldset class="form-group">
+            <legend class="form-group__label">Mortgage Type</legend>
+            <div class="radio-group">
+              <label class="radio-option">
+                <input
+                  type="radio"
+                  name="mortgageType"
+                  value="repayment"
+                  checked
+                />
+                <span class="radio-option__custom"></span>
+                <span class="radio-option__label">Repayment</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="mortgageType" value="interestOnly" />
+                <span class="radio-option__custom"></span>
+                <span class="radio-option__label">Interest Only</span>
+              </label>
+            </div>
+            <span
+              class="form-group__error"
+              id="mortgageTypeError"
+              role="alert"
+            ></span>
+          </fieldset>
 
-        <!-- Submit Button -->
-        <button type="submit" class="calculator__submit" id="calculateBtn">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-            <path fill="currentColor" d="M18.75 2.25H5.25a1.5 1.5 0 0 0-1.5 1.5v16.5a1.5 1.5 0 0 0 1.5 1.5h13.5a1.5 1.5 0 0 0 1.5-1.5V3.75a1.5 1.5 0 0 0-1.5-1.5Zm-10.5 16.5a1.125 1.125 0 1 1 0-2.25 1.125 1.125 0 0 1 0 2.25Zm0-3.75a1.125 1.125 0 1 1 0-2.25 1.125 1.125 0 0 1 0 2.25ZM12 18.75a1.125 1.125 0 1 1 0-2.25 1.125 1.125 0 0 1 0 2.25ZM12 15a1.125 1.125 0 1 1 0-2.25A1.125 1.125 0 0 1 12 15Zm3.75 3.75a1.125 1.125 0 1 1 0-2.25 1.125 1.125 0 0 1 0 2.25Zm0-3.75a1.125 1.125 0 1 1 0-2.25 1.125 1.125 0 0 1 0 2.25Zm1.5-5.25a.75.75 0 0 1-.75.75h-9a.75.75 0 0 1-.75-.75V6a.75.75 0 0 1 .75-.75h9a.75.75 0 0 1 .75.75v3.75Z"/>
-          </svg>
-          Calculate Repayments
-        </button>
-      </form>
-    </div>
-
-    <!-- Results Section -->
-    <div class="calculator__results" id="resultsSection">
-      <!-- Empty state -->
-      <div class="results__empty" id="emptyResults">
-        <img src="./assets/images/illustration-empty.svg" alt="" class="results__empty-img">
-        <h2 class="results__empty-title">Results shown here</h2>
-        <p class="results__empty-text">
-          Complete the form and click "calculate repayments" to see what your monthly repayments would be.
-        </p>
+          <!-- Submit Button -->
+          <button type="submit" class="calculator__submit" id="calculateBtn">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              fill="none"
+              viewBox="0 0 24 24"
+            >
+              <path
+                fill="currentColor"
+                d="M18.75 2.25H5.25a1.5 1.5 0 0 0-1.5 1.5v16.5a1.5 1.5 0 0 0 1.5 1.5h13.5a1.5 1.5 0 0 0 1.5-1.5V3.75a1.5 1.5 0 0 0-1.5-1.5Zm-10.5 16.5a1.125 1.125 0 1 1 0-2.25 1.125 1.125 0 0 1 0 2.25Zm0-3.75a1.125 1.125 0 1 1 0-2.25 1.125 1.125 0 0 1 0 2.25ZM12 18.75a1.125 1.125 0 1 1 0-2.25 1.125 1.125 0 0 1 0 2.25ZM12 15a1.125 1.125 0 1 1 0-2.25A1.125 1.125 0 0 1 12 15Zm3.75 3.75a1.125 1.125 0 1 1 0-2.25 1.125 1.125 0 0 1 0 2.25Zm0-3.75a1.125 1.125 0 1 1 0-2.25 1.125 1.125 0 0 1 0 2.25Zm1.5-5.25a.75.75 0 0 1-.75.75h-9a.75.75 0 0 1-.75-.75V6a.75.75 0 0 1 .75-.75h9a.75.75 0 0 1 .75.75v3.75Z"
+              />
+            </svg>
+            Calculate Repayments
+          </button>
+        </form>
       </div>
 
-      <!-- Completed results (hidden by default) -->
-      <div class="results__completed hidden" id="completedResults">
-        <h2 class="results__title">Your results</h2>
-        <p class="results__text">
-          Your results are shown below based on the information you provided.
-          To adjust the results, edit the form and click "calculate repayments" again.
-        </p>
-        <div class="results__card">
-          <div class="results__monthly">
-            <p class="results__label">Your monthly repayments</p>
-            <p class="results__value" id="monthlyRepayment">£0.00</p>
-          </div>
-          <hr class="results__divider">
-          <div class="results__total">
-            <p class="results__label">Total you'll repay over the term</p>
-            <p class="results__total-value" id="totalRepayment">£0.00</p>
+      <!-- Results Section -->
+      <div class="calculator__results" id="resultsSection">
+        <!-- Empty state -->
+        <div class="results__empty" id="emptyResults">
+          <img
+            src="./assets/images/illustration-empty.svg"
+            alt=""
+            class="results__empty-img"
+          />
+          <h2 class="results__empty-title">Results shown here</h2>
+          <p class="results__empty-text">
+            Complete the form and click "calculate repayments" to see what your
+            monthly repayments would be.
+          </p>
+        </div>
+
+        <!-- Completed results (hidden by default) -->
+        <div class="results__completed hidden" id="completedResults">
+          <h2 class="results__title">Your results</h2>
+          <p class="results__text">
+            Your results are shown below based on the information you provided.
+            To adjust the results, edit the form and click "calculate
+            repayments" again.
+          </p>
+          <div class="results__card">
+            <div class="results__monthly">
+              <p class="results__label">Your monthly repayments</p>
+              <p class="results__value" id="monthlyRepayment">£0.00</p>
+            </div>
+            <hr class="results__divider" />
+            <div class="results__total">
+              <p class="results__label">Total you'll repay over the term</p>
+              <p class="results__total-value" id="totalRepayment">£0.00</p>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </main>
-  
-  <footer class="attribution">
-    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
-    Coded by <a href="#">Your Name Here</a>.
-  </footer>
+    </main>
 
-  <script src="js/script.js"></script>
-</body>
+    <footer class="attribution">
+      Challenge by
+      <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
+      Coded by <a href="#">Hazem Mohammed</a>.
+    </footer>
+
+    <script src="js/script.js"></script>
+  </body>
 </html>
