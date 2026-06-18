@@ -1,0 +1,553 @@
+/* ============================================
+   CSS Reset & Base Styles
+   ============================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ============================================
+   CSS Custom Properties (Design Tokens)
+   ============================================ */
+:root {
+  /* Primary Colors */
+  --color-lime: hsl(61, 70%, 52%);
+  --color-lime-hover: hsl(61, 70%, 62%);
+  --color-red: hsl(4, 69%, 50%);
+
+  /* Neutral Colors */
+  --color-white: hsl(0, 0%, 100%);
+  --color-slate-100: hsl(202, 86%, 94%);
+  --color-slate-300: hsl(203, 41%, 72%);
+  --color-slate-500: hsl(200, 26%, 54%);
+  --color-slate-700: hsl(200, 24%, 40%);
+  --color-slate-900: hsl(202, 55%, 16%);
+
+  /* Typography */
+  --font-family: "Plus Jakarta Sans", sans-serif;
+  --font-size-base: 16px;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+
+  /* Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 2.5rem;
+  --space-3xl: 3rem;
+
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  /* Transitions */
+  --transition: all 0.2s ease;
+}
+
+/* ============================================
+   Base Styles
+   ============================================ */
+html {
+  font-size: var(--font-size-base);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-family);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.5;
+  color: var(--color-slate-900);
+  background-color: var(--color-slate-100);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-lg);
+}
+
+/* ============================================
+   Utility Classes
+   ============================================ */
+.hidden {
+  display: none !important;
+}
+
+/* ============================================
+   Calculator Container
+   ============================================ */
+.calculator {
+  background-color: var(--color-white);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  max-width: 1008px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  box-shadow: 0 20px 60px rgba(19, 48, 65, 0.1);
+}
+
+/* ============================================
+   Form Container
+   ============================================ */
+.calculator__form-container {
+  padding: var(--space-xl);
+}
+
+.calculator__form-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-xl);
+}
+
+.calculator__title {
+  font-size: 1.5rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-slate-900);
+}
+
+.calculator__clear {
+  background: none;
+  border: none;
+  color: var(--color-slate-700);
+  font-family: var(--font-family);
+  font-size: 0.875rem;
+  font-weight: var(--font-weight-medium);
+  text-decoration: underline;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.calculator__clear:hover {
+  color: var(--color-slate-900);
+}
+
+.calculator__clear:focus-visible {
+  outline: 2px solid var(--color-lime);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ============================================
+   Form Groups
+   ============================================ */
+.calculator__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.form-group {
+  border: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.form-group__label {
+  margin-bottom: 5px;
+  font-size: 0.875rem;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-slate-700);
+}
+
+/* ============================================
+   Input Wrapper & Addons
+   ============================================ */
+.form-group__input-wrapper {
+  display: flex;
+  border: 1px solid var(--color-slate-500);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+.form-group__input-wrapper:focus-within {
+  border-color: var(--color-lime);
+  box-shadow: 0 0 0 1px var(--color-lime);
+}
+
+.form-group__addon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--space-md);
+  background-color: hsl(202, 86%, 94%, 0.3);
+  color: var(--color-slate-700);
+  font-weight: var(--font-weight-bold);
+  font-size: 0.875rem;
+  white-space: nowrap;
+  min-width: 50px;
+}
+
+.form-group__input {
+  flex: 1;
+  border: none;
+  padding: 0.875rem var(--space-md);
+  font-family: var(--font-family);
+  font-size: 1rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-slate-900);
+  background: transparent;
+  width: 100%;
+  min-width: 0;
+}
+
+.form-group__input:focus {
+  outline: none;
+}
+
+.form-group__input::placeholder {
+  color: var(--color-slate-300);
+}
+
+/* Remove number input spinners */
+.form-group__input[type="number"]::-webkit-outer-spin-button,
+.form-group__input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.form-group__input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* ============================================
+   Form Group Row (Side by Side on Desktop)
+   ============================================ */
+.form-group__row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+}
+
+/* ============================================
+   Radio Buttons
+   ============================================ */
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.radio-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: 0.875rem var(--space-md);
+  border: 1px solid var(--color-slate-500);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.radio-option:hover {
+  border-color: var(--color-lime);
+}
+
+.radio-option:has(input:checked) {
+  border-color: var(--color-lime);
+  background-color: hsla(61, 70%, 52%, 0.1);
+}
+
+.radio-option:has(input:focus-visible) {
+  outline: 2px solid var(--color-lime);
+  outline-offset: 2px;
+}
+
+.radio-option input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.radio-option__custom {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--color-slate-500);
+  position: relative;
+  flex-shrink: 0;
+  transition: var(--transition);
+}
+
+.radio-option:has(input:checked) .radio-option__custom {
+  border-color: var(--color-lime);
+}
+
+.radio-option:has(input:checked) .radio-option__custom::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--color-lime);
+}
+
+.radio-option__label {
+  font-size: 1rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-slate-900);
+}
+
+/* ============================================
+   Submit Button
+   ============================================ */
+.calculator__submit {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: 1rem var(--space-xl);
+  background-color: var(--color-lime);
+  color: var(--color-slate-900);
+  border: none;
+  border-radius: 50px;
+  font-family: var(--font-family);
+  font-size: 1rem;
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+  transition: var(--transition);
+  width: fit-content;
+}
+
+.calculator__submit:hover {
+  background-color: var(--color-lime-hover);
+}
+
+.calculator__submit:focus-visible {
+  outline: 2px solid var(--color-slate-900);
+  outline-offset: 2px;
+}
+
+.calculator__submit:active {
+  transform: scale(0.98);
+}
+
+.calculator__submit svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ============================================
+   Error States
+   ============================================ */
+.form-group--error .form-group__input-wrapper {
+  border-color: var(--color-red);
+}
+
+.form-group--error .form-group__input-wrapper:focus-within {
+  border-color: var(--color-red);
+  box-shadow: 0 0 0 1px var(--color-red);
+}
+
+.form-group--error .form-group__addon {
+  color: var(--color-red);
+  background-color: hsla(4, 69%, 50%, 0.1);
+}
+
+.form-group__error {
+  font-size: 0.8125rem;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-red);
+  min-height: 1.2em;
+}
+
+/* ============================================
+   Results Section
+   ============================================ */
+.calculator__results {
+  background-color: var(--color-slate-900);
+  padding: var(--space-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  border-bottom-left-radius: 100px;
+}
+
+/* Empty Results State */
+.results__empty {
+  text-align: center;
+  max-width: 320px;
+}
+
+.results__empty-img {
+  width: 160px;
+  height: 160px;
+  margin-bottom: var(--space-lg);
+}
+
+.results__empty-title {
+  font-size: 1.25rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-white);
+  margin-bottom: var(--space-md);
+}
+
+.results__empty-text {
+  font-size: 0.9375rem;
+  color: var(--color-slate-300);
+  line-height: 1.6;
+}
+
+/* ============================================
+   Completed Results State
+   ============================================ */
+.results__completed {
+  width: 100%;
+  max-width: 440px;
+}
+
+.results__title {
+  font-size: 1.5rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-white);
+  margin-bottom: var(--space-md);
+}
+
+.results__text {
+  font-size: 0.9375rem;
+  color: var(--color-slate-300);
+  line-height: 1.6;
+  margin-bottom: var(--space-xl);
+}
+
+.results__card {
+  background-color: hsla(0, 0%, 0%, 0.25);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  border-top: 3px solid var(--color-lime);
+}
+
+.results__monthly {
+  margin-bottom: var(--space-lg);
+}
+
+.results__label {
+  font-size: 0.9375rem;
+  color: var(--color-slate-300);
+  margin-bottom: var(--space-sm);
+}
+
+.results__value {
+  font-size: 3rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-lime);
+  line-height: 1.1;
+}
+
+.results__divider {
+  border: none;
+  border-top: 1px solid var(--color-slate-700);
+  margin: var(--space-lg) 0;
+}
+
+.results__total {
+  padding-top: 0;
+}
+
+.results__total-value {
+  font-size: 1.5rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-white);
+  margin-top: var(--space-sm);
+}
+
+/* ============================================
+   Footer / Attribution
+   ============================================ */
+.attribution {
+  font-size: 0.6875rem;
+  text-align: center;
+  margin-top: var(--space-lg);
+  color: var(--color-slate-700);
+}
+
+.attribution a {
+  color: hsl(228, 45%, 44%);
+}
+
+/* ============================================
+   Responsive Design - Tablet (768px+)
+   ============================================ */
+@media (min-width: 768px) {
+  .calculator__form-container {
+    padding: var(--space-2xl);
+  }
+
+  .calculator__results {
+    padding: var(--space-2xl);
+  }
+
+  .form-group__row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ============================================
+   Responsive Design - Desktop (1024px+)
+   ============================================ */
+@media (min-width: 1024px) {
+  .calculator {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .calculator__form-container {
+    padding: var(--space-3xl);
+  }
+
+  .calculator__results {
+    padding: var(--space-3xl);
+    border-bottom-right-radius: var(--radius-xl);
+    min-height: auto;
+  }
+
+  .results__completed {
+    max-width: 100%;
+  }
+}
+
+/* ============================================
+   Animations
+   ============================================ */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.results__completed:not(.hidden) {
+  animation: fadeIn 0.3s ease forwards;
+}
+
+/* ============================================
+   Print Styles
+   ============================================ */
+@media print {
+  body {
+    background: white;
+  }
+
+  .calculator__submit,
+  .calculator__clear {
+    display: none;
+  }
+}
