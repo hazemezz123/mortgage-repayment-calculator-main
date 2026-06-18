@@ -176,8 +176,8 @@ function calculateAndDisplayResults() {
   totalRepaymentEl.textContent = formatCurrency(totalRepayment);
 
   // Show completed results, hide empty state
-  emptyResults.classList.add('hidden');
-  completedResults.classList.remove('hidden');
+  emptyResults.hidden = true;
+  completedResults.hidden = false;
 }
 
 // ============================================
@@ -202,6 +202,9 @@ clearAllBtn.addEventListener('click', function() {
   // Reset form
   form.reset();
 
+  // Update radio button checked classes
+  updateRadioClasses();
+
   // Clear all error states
   document.querySelectorAll('.form-group').forEach(function(group) {
     group.classList.remove('form-group--error');
@@ -211,8 +214,8 @@ clearAllBtn.addEventListener('click', function() {
   });
 
   // Show empty results, hide completed
-  emptyResults.classList.remove('hidden');
-  completedResults.classList.add('hidden');
+  emptyResults.hidden = false;
+  completedResults.hidden = true;
 });
 
 /**
@@ -245,3 +248,31 @@ form.addEventListener('keydown', function(e) {
     form.dispatchEvent(new Event('submit'));
   }
 });
+
+// ============================================
+// Radio Button Visual State Management
+// ============================================
+
+/**
+ * Update radio-option--checked class on radio options
+ */
+function updateRadioClasses() {
+  document.querySelectorAll('.radio-option').forEach(function(option) {
+    var radio = option.querySelector('input[type="radio"]');
+    if (radio && radio.checked) {
+      option.classList.add('radio-option--checked');
+    } else {
+      option.classList.remove('radio-option--checked');
+    }
+  });
+}
+
+/**
+ * Listen for radio changes
+ */
+mortgageTypeRadios.forEach(function(radio) {
+  radio.addEventListener('change', updateRadioClasses);
+});
+
+// Initialize on page load
+updateRadioClasses();
